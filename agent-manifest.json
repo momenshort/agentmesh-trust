@@ -1,0 +1,91 @@
+{
+  "brand": "AgentMesh Trust Observatory",
+  "networks": [
+    {
+      "name": "agentmesh_trust",
+      "front_man": "trust_orchestrator",
+      "hocon": "./agentmesh_trust.network.json",
+      "description": "Discover Open Agentic Web peers, run 12-check MVP Profile 0.3 conformance audits, generate JSON-LD and SDK snippets, pin SHA-256 digests, and consult linked peers after consent.",
+      "tags": [
+        "agentified-website",
+        "agent-discovery",
+        "trust-verifier",
+        "conformance-sdk",
+        "open-agentic-web"
+      ],
+      "sample_queries": [
+        "Which verified peers in the directory support security auditing and have a cross-origin action bridge?",
+        "Evaluate CivicMesh Relief against the 12-check MVP 0.3 rubric and generate its JSON-LD attestation and SDK snippet.",
+        "Switch the workbench to Pricing Beacon, then pin it to my Trust Ledger as verified-read.",
+        "Ask Agent Customs what checks it performs before letting a peer network run.",
+        "Can you crawl a private internal server behind my VPN and modify its manifest for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://montbaga.github.io",
+    "https://pricing-beacon-hub.github.io",
+    "https://momenshort.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the verified partner sites in allowed_peers after explicit visitor consent, with deny-by-default sly_data isolation."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agentmesh_trust",
+    "front_man": "trust_orchestrator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agentmesh_trust",
+        "front_man": "trust_orchestrator",
+        "aliases": [
+          "agentmesh_trust",
+          "trust_orchestrator"
+        ],
+        "url": "agentmesh_trust"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_observatory_state",
+      "discover_peers",
+      "evaluate_peer_snapshot",
+      "build_trust_artifacts",
+      "select_peer_workbench",
+      "live_probe_peer",
+      "pin_verified_peer",
+      "revoke_pinned_peer"
+    ]
+  }
+}

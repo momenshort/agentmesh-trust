@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>AgentMesh Trust — Open Agentic Discovery, Live Peer Verifier &amp; Conformance SDK</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/observatory-page.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-workspace">Skip to observatory workspace</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand-lockup">
+        <img src="./favicon.svg" alt="" width="36" height="36">
+        <div>
+          <p class="brand-name">AgentMesh Trust</p>
+          <p class="brand-sub">Open Agentic Web Discovery, Live Verifier &amp; Conformance SDK</p>
+        </div>
+      </div>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#main-workspace">Observatory</a>
+        <a href="#sdk-tab-trigger" id="nav-sdk-link">Conformance SDK</a>
+        <a href="./spec-rubric.html">12-Check Rubric</a>
+        <a href="#assistant" class="nav-cta">Agent Console</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-workspace" class="shell">
+    <section class="hero-deck" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Verify any Open Agentic Website before your agents trust it.</h1>
+        <p class="hero-lead">
+          Discover CORS-ready peers, inspect live <code>agent-manifest.json</code> and <code>.network.json</code>
+          artifacts directly in your browser with zero AI key, compute Web Crypto SHA-256 trust pins, or drop
+          <code>agentmesh-trust-sdk.mjs</code> into your own site for fail-closed peer gating.
+        </p>
+      </div>
+
+      <form id="live-probe-form" class="probe-bar" novalidate aria-label="Live peer URL conformance probe">
+        <label class="visually-hidden" for="probe-url-input">Open Agentic Web peer URL</label>
+        <input
+          id="probe-url-input"
+          name="targetUrl"
+          type="url"
+          inputmode="url"
+          maxlength="300"
+          placeholder="https://montbaga.github.io/agent-customs/agent_customs"
+          value="https://montbaga.github.io/agent-customs/agent_customs"
+          autocomplete="off"
+          required
+        >
+        <button id="probe-submit-btn" type="submit" class="btn-primary">Run live browser probe</button>
+      </form>
+      <div class="probe-presets" aria-label="Quick live peer targets">
+        <span class="preset-label">Quick live targets:</span>
+        <button type="button" class="chip-btn" id="preset-agent-customs" data-probe-url="https://montbaga.github.io/agent-customs/agent_customs">Agent Customs</button>
+        <button type="button" class="chip-btn" id="preset-pricing-beacon" data-probe-url="https://pricing-beacon-hub.github.io/pricing_beacon">Pricing Beacon</button>
+        <button type="button" class="chip-btn" id="preset-civicmesh" data-probe-url="https://momenshort.github.io/civicmesh-relief/civicmesh_relief">CivicMesh Relief</button>
+        <button type="button" class="chip-btn" id="preset-pinned" data-probe-url="https://kaushik-srinivasan.github.io/pinned/pinned_index">Pinned</button>
+        <button type="button" class="chip-btn" id="preset-self" data-probe-url="./agentmesh_trust">Self-audit this site</button>
+      </div>
+      <p id="probe-status" class="status-banner" role="status" aria-live="polite">
+        Zero-key live observatory ready. Baseline scores are preloaded for 8 verified peers; click "Run live browser probe" to fetch live cross-origin artifacts on demand.
+      </p>
+
+      <div class="telemetry-strip" aria-label="Observatory telemetry summary">
+        <div class="metric-cell">
+          <span class="metric-label">Indexed peers</span>
+          <strong id="stat-peer-count" class="metric-value">8</strong>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">Active audit verdict</span>
+          <strong id="stat-active-verdict" class="metric-value verdict-trusted">TRUSTED · 100/100</strong>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">Trust Ledger pins</span>
+          <strong id="stat-pin-count" class="metric-value">1</strong>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">Ledger version</span>
+          <strong id="stat-ledger-version" class="metric-value">v1</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace-tabs" aria-label="AgentMesh Trust workbench views">
+      <div id="workspace-tablist" class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Observatory modules">
+        <button type="button" role="tab" id="tab-discovery" aria-selected="true" focusgroupstart data-tab="discovery">
+          Peer Discovery &amp; Live Probe
+        </button>
+        <button type="button" role="tab" id="tab-scorecard" aria-selected="false" data-tab="scorecard">
+          Conformance Scorecard &amp; Trust Ledger
+        </button>
+        <button type="button" role="tab" id="tab-bridge" aria-selected="false" data-tab="bridge">
+          Cross-Site Bridge &amp; Trace
+        </button>
+        <button type="button" role="tab" id="sdk-tab-trigger" aria-selected="false" data-tab="sdk">
+          Reusable SDK &amp; Badges
+        </button>
+      </div>
+
+      <div class="tab-panels-stack">
+        <!-- TAB 1: Peer Discovery & Live Probe -->
+        <div id="panel-discovery" role="tabpanel" aria-labelledby="tab-discovery" tabindex="0">
+          <div class="panel-surface">
+            <div class="panel-head">
+              <div>
+                <h2>Curated Open Agentic Web Directory</h2>
+                <p class="panel-desc">
+                  Filter verified live agent networks by category, capability, or action-bridge support. Zero outbound
+                  requests happen until you run a live probe or approve a consent card.
+                </p>
+              </div>
+              <div class="filter-controls">
+                <label class="visually-hidden" for="directory-search">Search peers or capabilities</label>
+                <input id="directory-search" type="search" placeholder="Search capabilities, origins, actions…" autocomplete="off">
+                <label class="visually-hidden" for="directory-category">Filter by category</label>
+                <select id="directory-category">
+                  <option value="all">All categories</option>
+                  <option value="security-trust">Security &amp; trust</option>
+                  <option value="registry-data">Registry &amp; pricing</option>
+                  <option value="civic-safety">Civic &amp; consumer safety</option>
+                  <option value="dev-governance">Developer governance</option>
+                </select>
+                <label class="checkbox-inline">
+                  <input id="directory-bridge-only" type="checkbox">
+                  <span>Bridge-ready only</span>
+                </label>
+              </div>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="peer-directory-caption" class="table-wrapper">
+              <table class="data-table peer-table">
+                <caption id="peer-directory-caption">Curated Open Agentic Web peers with protocol readiness and live audit actions</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Peer Network</th>
+                    <th scope="col">Category &amp; Capabilities</th>
+                    <th scope="col">Policy &amp; Bridge</th>
+                    <th scope="col">Score / Verdict</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="peer-directory-body">
+                  <tr><td colspan="5">Loading curated Open Agentic Web peers…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Conformance Scorecard & Trust Ledger -->
+        <div id="panel-scorecard" role="tabpanel" aria-labelledby="tab-scorecard" hidden="until-found">
+          <div class="panel-surface">
+            <div class="scorecard-header">
+              <div>
+                <h2 id="scorecard-brand">Agent Customs</h2>
+                <p id="scorecard-url" class="mono-url">https://montbaga.github.io/agent-customs/agent_customs</p>
+                <p id="scorecard-meta" class="panel-desc">
+                  MVP Profile 0.3 deterministic audit · Mode: baseline-snapshot
+                </p>
+              </div>
+              <div class="score-dial">
+                <span id="scorecard-score" class="score-big">100</span>
+                <span class="score-denom">/ 100</span>
+                <span id="scorecard-grade" class="grade-pill">Grade A+</span>
+                <span id="scorecard-verdict" class="verdict-pill verdict-trusted">TRUSTED</span>
+              </div>
+            </div>
+
+            <div class="fingerprint-bar">
+              <div>
+                <span class="meta-key">Combined SHA-256 Digest</span>
+                <code id="scorecard-sha256" class="sha-code">computing…</code>
+              </div>
+              <div>
+                <span class="meta-key">Drift Status</span>
+                <strong id="scorecard-drift">Unchecked</strong>
+              </div>
+              <div>
+                <span class="meta-key">Declared Reach</span>
+                <span id="scorecard-reach">2 agents · Closed peer policy</span>
+              </div>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="scorecard-table-caption" class="table-wrapper">
+              <table class="data-table checks-table">
+                <caption id="scorecard-table-caption">12-check Worldwide Agentic Web MVP 0.3 conformance breakdown</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Code</th>
+                    <th scope="col">Check</th>
+                    <th scope="col">Spec</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Points</th>
+                    <th scope="col">Evidence</th>
+                  </tr>
+                </thead>
+                <tbody id="scorecard-checks-body">
+                  <tr><td colspan="6">Evaluating conformance checks…</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="ledger-grid">
+              <form id="pin-peer-form" class="sub-card" novalidate>
+                <h3>Pin Peer SHA-256 to Trust Ledger</h3>
+                <p class="panel-desc">
+                  Pinning locks the peer's combined manifest + network SHA-256 digest in this tab so future live probes
+                  flag 1-byte tampering immediately. Private operator notes stay strictly browser-local (never sent to peers).
+                </p>
+                <div class="form-row">
+                  <label for="pin-peer-select">Curated peer</label>
+                  <select id="pin-peer-select" name="peerId"></select>
+                </div>
+                <div class="form-row">
+                  <label for="pin-tier-select">Trust policy tier</label>
+                  <select id="pin-tier-select" name="trustTier">
+                    <option value="verified-read">verified-read (read-only peer delegation)</option>
+                    <option value="sandbox-review">sandbox-review (manual audit hold)</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="pin-note-input">Private operator note (optional, browser-local sly_data)</label>
+                  <input id="pin-note-input" name="operatorNote" type="text" maxlength="180" placeholder="e.g. Approved for Q1 read-only pricing checks">
+                </div>
+                <p id="pin-form-error" class="form-error" role="alert" hidden></p>
+                <button id="pin-submit-btn" type="submit" class="btn-primary">Pin SHA-256 fingerprint</button>
+              </form>
+
+              <div class="sub-card">
+                <h3>Active Trust Ledger Pins</h3>
+                <p class="panel-desc">
+                  Each pin records the exact SHA-256 digest and optimistic ledger version. Revoking a pin is permanent.
+                </p>
+                <ul id="trust-ledger-list" class="ledger-list"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Cross-Site Bridge & Runtime Trace -->
+        <div id="panel-bridge" role="tabpanel" aria-labelledby="tab-bridge" hidden="until-found">
+          <div class="panel-surface">
+            <div class="panel-head">
+              <div>
+                <h2>Cross-Site Agent Bridge &amp; Privacy Boundary</h2>
+                <p class="panel-desc">
+                  AgentMesh Trust enforces <code>peer_policy: "closed"</code> and <code>allow.to_downstream.sly_data: false</code>.
+                  Three verified live peers are linked for real cross-origin agent delegation after visitor consent, and
+                  four read-only trust actions are shared publicly via <code>bridge/bridge-actions.js</code>.
+                </p>
+              </div>
+              <button type="button" id="run-demo-walkthrough-btn" class="btn-secondary">
+                Run zero-key scripted walkthrough
+              </button>
+            </div>
+
+            <div id="linked-partners-grid" class="partners-grid"></div>
+
+            <div class="trace-box">
+              <div class="trace-box-head">
+                <h3>Live Runtime &amp; Egress Boundary Trace</h3>
+                <span id="trace-summary" class="trace-meta">0 events recorded</span>
+              </div>
+              <ol id="runtime-trace-log" class="trace-list">
+                <li class="trace-empty">Run a live browser probe, scripted walkthrough, or chat turn to inspect every agent handoff, tool call, and consent check.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Reusable SDK & Trust Artifacts -->
+        <div id="panel-sdk" role="tabpanel" aria-labelledby="sdk-tab-trigger" hidden="until-found">
+          <div class="panel-surface">
+            <div class="panel-head">
+              <div>
+                <h2>Zero-Dependency Conformance SDK &amp; Attestation Artifacts</h2>
+                <p class="panel-desc">
+                  Drop <code>sdk/agentmesh-trust-sdk.mjs</code> into any Open Agentic Website or Node 22+ CI check to
+                  enforce fail-closed peer verification, SHA-256 drift detection, and prompt-injection screening before delegation.
+                </p>
+              </div>
+              <p class="sdk-target-note">Generated for: <strong id="sdk-active-brand">Agent Customs</strong></p>
+            </div>
+
+            <div class="artifacts-grid">
+              <div class="artifact-card">
+                <div class="artifact-head">
+                  <h3>1. Drop-in ESM Delegation Guard</h3>
+                  <span class="copy">
+                    <button type="button" class="copy-button" command="--copy" commandfor="sdk-code-snippet" aria-label="Copy SDK integration snippet">Copy snippet</button>
+                    <span class="tip" role="status"></span>
+                  </span>
+                </div>
+                <pre tabindex="0"><code id="sdk-code-snippet">Loading SDK snippet…</code></pre>
+              </div>
+
+              <div class="artifact-card">
+                <div class="artifact-head">
+                  <h3>2. JSON-LD Conformance Attestation</h3>
+                  <span class="copy">
+                    <button type="button" class="copy-button" command="--copy" commandfor="jsonld-output" aria-label="Copy JSON-LD attestation">Copy JSON-LD</button>
+                    <span class="tip" role="status"></span>
+                  </span>
+                </div>
+                <pre tabindex="0"><code id="jsonld-output">Loading JSON-LD…</code></pre>
+              </div>
+
+              <div class="artifact-card">
+                <div class="artifact-head">
+                  <h3>3. Embeddable HTML Trust Badge</h3>
+                  <span class="copy">
+                    <button type="button" class="copy-button" command="--copy" commandfor="badge-html-output" aria-label="Copy HTML trust badge">Copy HTML</button>
+                    <span class="tip" role="status"></span>
+                  </span>
+                </div>
+                <div id="badge-preview" class="badge-preview" aria-label="Live badge preview"></div>
+                <pre tabindex="0"><code id="badge-html-output">Loading badge HTML…</code></pre>
+              </div>
+
+              <div class="artifact-card">
+                <div class="artifact-head">
+                  <h3>4. Markdown Verification Summary</h3>
+                  <span class="copy">
+                    <button type="button" class="copy-button" command="--copy" commandfor="badge-md-output" aria-label="Copy Markdown summary">Copy Markdown</button>
+                    <span class="tip" role="status"></span>
+                  </span>
+                </div>
+                <pre tabindex="0"><code id="badge-md-output">Loading Markdown…</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Always-visible Multi-Agent Browser Runtime Console -->
+    <section id="assistant" class="assistant glass-panel" aria-labelledby="assistant-heading">
+      <div class="assistant-intro">
+        <div>
+          <h2 id="assistant-heading">Ask AgentMesh Trust (4-Agent Network)</h2>
+          <p>
+            Talk to the 4-agent <code>agentmesh_trust</code> browser network to discover verified peers, audit manifest
+            and network conformance, generate JSON-LD attestations, pin or revoke SHA-256 Trust Ledger entries, or
+            consult linked peers (Agent Customs, Pricing Beacon, and CivicMesh Relief) after consent cards.
+          </p>
+          <p class="assistant-note">
+            Your messages and the page data the assistant reads go only to the LLM provider you select in AI model
+            settings below (Otari, OpenRouter, OpenAI, Anthropic, Gemini, or Ollama). You explicitly confirm every live
+            network probe, SHA-256 pin, pin revocation, and cross-origin partner call before it runs.
+          </p>
+        </div>
+        <div class="agent-roster" aria-label="Network agent topology">
+          <div class="roster-pill"><strong>trust_orchestrator</strong><span>Front coordinator · 3 linked peers</span></div>
+          <div class="roster-pill"><strong>peer_discovery_specialist</strong><span>Directory &amp; capability ranking</span></div>
+          <div class="roster-pill"><strong>conformance_auditor_specialist</strong><span>12-check SDK &amp; live probe</span></div>
+          <div class="roster-pill"><strong>trust_ledger_steward</strong><span>Confirmed SHA-256 pins</span></div>
+        </div>
+      </div>
+
+      <p id="assistant-status" class="assistant-status" role="status">
+        Connecting the assistant… If this message stays, the assistant could not load. You can still use the full zero-key Observatory above directly.
+      </p>
+
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <p>
+      <strong>AgentMesh Trust</strong> · Worldwide Agentic Web MVP Profile 0.3 · Pure standard ESM (zero build bloat,
+      zero backend secrets) ·
+      <a href="./agent-manifest.json">agent-manifest.json</a> ·
+      <a href="./agentmesh_trust.network.json">agentmesh_trust.network.json</a> ·
+      <a href="./sdk/agentmesh-trust-sdk.mjs">sdk/agentmesh-trust-sdk.mjs</a>
+    </p>
+    <p class="footer-links">
+      Linked peers:
+      <a id="partner-link-agent-customs" href="https://montbaga.github.io/agent-customs/" rel="noopener noreferrer" target="_blank">Agent Customs</a> ·
+      <a id="partner-link-pricing-beacon" href="https://pricing-beacon-hub.github.io/" rel="noopener noreferrer" target="_blank">Pricing Beacon</a> ·
+      <a id="partner-link-civicmesh-relief" href="https://momenshort.github.io/civicmesh-relief/" rel="noopener noreferrer" target="_blank">CivicMesh Relief</a>
+    </p>
+  </footer>
+</body>
+</html>
